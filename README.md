@@ -1,57 +1,106 @@
-<h1 align="center">
-  <a href="https://ceribot.website/"><img src="assets/banner.png" width="100%" alt="Cerisier on GitHub"></a>
-</h1>
-
 <p align="center">
-  <a href="https://ceribot.website/"><strong>Portfolio</strong></a> ·
-  <a href="#projects">Projects</a> ·
-  <a href="#toolbox">Toolbox</a> ·
-  <a href="#github-activity">Activity</a> ·
-  <a href="#find-me-online">Find me online</a>
+  <a href="https://ceribot.website/"><img src="./assets/banner.png" width="100%" alt="Cerisier · Desktop tools, bots and game automation"></a>
 </p>
 
-I’m **Cerisier**. I build Windows tools, Discord bots, and game automation. I also work with Melio on **CM Customs**, where we make custom FiveM vehicles in Blender and Sollumz.
+<p align="center">
+  <a href="https://ceribot.website/"><strong>Portfolio ↗</strong></a> &nbsp;/&nbsp;
+  <a href="#projects">Projects ↓</a> &nbsp;/&nbsp;
+  <a href="#github-activity">Activity ↓</a> &nbsp;/&nbsp;
+  <a href="#find-me-online">Links&nbsp;↓</a>
+</p>
+
+I’m **Cerisier**. I build native Windows tools, Discord bots, and game automation.
+
+<img src="./assets/divider.svg" width="100%" alt="">
 
 ## Projects
 
-<table>
-  <tr>
-    <td width="76" align="center"><img src="assets/crpm.png" width="56" alt=""></td>
-    <td><strong>CR Pack Management</strong><br>A portable Windows app for installing, switching, and restoring FiveM and GTA V packs.<br><a href="https://github.com/Cerisierr/CRPM-Download/releases">GitHub releases</a> · <a href="https://ceribot.website/html/crpm.html">Interactive demo</a></td>
-  </tr>
-  <tr>
-    <td width="76" align="center"><img src="assets/cerifish.png" width="56" alt=""></td>
-    <td><strong>CeriFish</strong><br>An AutoHotkey macro for fishing and Angler quests in Blox Fruits, with a dashboard and optional Discord reports.<br><a href="https://github.com/Cerisierr/BloxFruit-FishingMacro">GitHub repository</a> · <a href="https://ceribot.website/html/cerifish.html">Interactive demo</a></td>
-  </tr>
-  <tr>
-    <td width="76" align="center"><img src="assets/cm-customs.jpg" width="56" alt=""></td>
-    <td><strong>CM Customs</strong><br>Custom FiveM vehicle builds made with Melio.<br><a href="https://ceribot.website/html/cm-customs.html">Build gallery</a></td>
-  </tr>
-  <tr>
-    <td width="76" align="center"><img src="assets/rocketprotect.png" width="56" alt=""></td>
-    <td><strong>RocketProtect</strong><br>A Discord security and ticket bot built for RocketSwap.<br><a href="https://ceribot.website/html/rocketprotect.html">Interactive demo</a></td>
-  </tr>
-</table>
+<p>
+  <img src="./assets/projects/crpm.png" align="left" width="104" alt="">
+  <strong>CR Pack Management</strong><br>
+  FiveM and GTA V pack manager for Windows.<br>
+  <a href="https://github.com/Cerisierr/CRPM-Download/releases">Releases ↗</a> &nbsp;/&nbsp; <a href="https://ceribot.website/html/crpm.html">Try the demo ↗</a>
+</p>
 
-## Toolbox
+<p>
+  <img src="./assets/projects/cerifish.png" align="left" width="104" alt="">
+  <strong>CeriFish</strong><br>
+  Fishing and Angler quests in Blox Fruits.<br>
+  <a href="https://github.com/Cerisierr/BloxFruit-FishingMacro">Source ↗</a> &nbsp;/&nbsp; <a href="https://ceribot.website/html/cerifish.html">Try the demo ↗</a>
+</p>
 
-| Work | Tools |
-| --- | --- |
-| Windows desktop | C++20, Win32, Direct2D, DirectWrite, CMake |
-| Discord bots | Python, discord.py |
-| Browser interfaces | JavaScript, HTML, CSS |
-| Game automation and assets | AutoHotkey v2, Blender, Sollumz, FiveM |
+<p>
+  <img src="./assets/projects/cm-customs.png" align="left" width="104" alt="">
+  <strong>CM Customs</strong><br>
+  Custom FiveM vehicles I build with Melio.<br>
+  <a href="https://ceribot.website/html/cm-customs.html">Build gallery ↗</a>
+</p>
+
+<p>
+  <img src="./assets/projects/rocketprotect.png" align="left" width="104" alt="">
+  <strong>RocketProtect</strong><br>
+  Discord tickets and security for RocketSwap.<br>
+  <a href="https://ceribot.website/html/rocketprotect.html">Try the demo ↗</a>
+</p>
+
+<img src="./assets/divider.svg" width="100%" alt="">
 
 ## GitHub activity
 
-| Contributions over the previous year | Public repositories |
-| :---: | :---: |
-| **355** | **2** |
+<p>
+  <a href="https://github.com/Cerisierr">
+    <picture>
+      <source media="(max-width: 800px)" srcset="./assets/activity/stats-mobile.svg">
+      <img src="./assets/activity/stats.svg" width="100%" alt="GitHub stats for Cerisierr, including contributions, commits, pull requests, issues, public repositories, and stars received">
+    </picture>
+  </a>
+</p>
 
-<sub>GitHub snapshot from December 1, 2026.</sub>
+<p>
+  <a href="https://github.com/users/Cerisierr/contributions">
+    <picture>
+      <source media="(max-width: 800px)" srcset="./assets/activity/contributions-mobile.svg">
+      <img src="./assets/activity/contributions.svg" width="100%" alt="Contribution calendar for the past year with active days and longest streak">
+    </picture>
+  </a>
+</p>
 
-[Contribution calendar](https://github.com/users/Cerisierr/contributions) · [Repositories](https://github.com/Cerisierr?tab=repositories)
+<p>
+  <a href="https://github.com/Cerisierr?tab=repositories">
+    <picture>
+      <source media="(max-width: 800px)" srcset="./assets/activity/languages-mobile.svg">
+      <img src="./assets/activity/languages.svg" width="100%" alt="Languages by share of code bytes in Cerisierr’s public, non-fork repositories">
+    </picture>
+  </a>
+</p>
+
+<img src="./assets/divider.svg" width="100%" alt="">
+
+## Toolbox
+
+<p align="center">
+  <img src="./assets/toolbox/cplusplus.svg" width="44" alt="C++20" title="C++20"> &nbsp;
+  <img src="./assets/toolbox/cmake.svg" width="44" alt="CMake" title="CMake"> &nbsp;
+  <img src="./assets/toolbox/autohotkey.png" width="36" alt="AutoHotkey v2" title="AutoHotkey v2"> &nbsp;
+  <img src="./assets/toolbox/python.svg" width="44" alt="Python" title="Python"> &nbsp;
+  <img src="./assets/toolbox/discord.svg" width="44" alt="Discord" title="Discord">
+</p>
+<p align="center">
+  <img src="./assets/toolbox/html5.svg" width="44" alt="HTML" title="HTML"> &nbsp;
+  <img src="./assets/toolbox/css3-alt.svg" width="44" alt="CSS" title="CSS"> &nbsp;
+  <img src="./assets/toolbox/js.svg" width="44" alt="JavaScript" title="JavaScript"> &nbsp;
+  <img src="./assets/toolbox/blender.svg" width="44" alt="Blender" title="Blender"> &nbsp;
+  <img src="./assets/toolbox/fivem.png" width="36" alt="FiveM" title="FiveM">
+</p>
+
+<img src="./assets/divider.svg" width="100%" alt="">
 
 ## Find me online
 
-[Portfolio](https://ceribot.website/) · [YouTube](https://www.youtube.com/Cerisierr) · [Twitch](https://www.twitch.tv/Cerisierr_) · [Steam](https://steamcommunity.com/id/Cerisierr) · [All links](https://guns.lol/cerisierr)
+<p align="center">
+  <a href="https://ceribot.website/"><img src="./assets/online/portfolio.svg" width="123" alt="Portfolio"></a>
+  <a href="https://www.youtube.com/Cerisierr"><img src="./assets/online/youtube.svg" width="123" alt="YouTube"></a>
+  <a href="https://www.twitch.tv/Cerisierr_"><img src="./assets/online/twitch.svg" width="123" alt="Twitch"></a>
+  <a href="https://steamcommunity.com/id/Cerisierr"><img src="./assets/online/steam.svg" width="123" alt="Steam"></a>
+  <a href="https://guns.lol/cerisierr"><img src="https://assets.guns.lol/guns_logo_no_background_cropped.png" height="22" alt="">&nbsp;<img src="./assets/online/links.svg" width="95" alt="All links on guns.lol"></a>
+</p>
