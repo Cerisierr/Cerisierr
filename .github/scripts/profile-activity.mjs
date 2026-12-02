@@ -6,6 +6,9 @@ const activityQuery = `
   query ($login: String!) {
     user(login: $login) {
       contributionsCollection {
+        startedAt
+        endedAt
+        restrictedContributionsCount
         totalCommitContributions
         totalPullRequestContributions
         totalIssueContributions
@@ -87,7 +90,7 @@ const period = new Intl.DateTimeFormat('en-US', {
   month: 'short', year: 'numeric', timeZone: 'UTC',
 });
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-const number = value => value == null ? '—' : format.format(value);
+const number = value => format.format(value);
 
 function text(x, y, content, { size = 17, fill = ink, weight = 400, end = false, font = sans } = {}) {
   return `<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${end ? 'end' : 'start'}">${escape(content)}</text>`;
@@ -115,6 +118,11 @@ function statsCard(activity, repos, size, mobile) {
     ['Public repositories', repos.length],
     ['Stars received', repos.reduce((total, repo) => total + repo.stargazerCount, 0)],
   ];
+  for (const [label, value] of metrics) {
+    if (!Number.isSafeInteger(value) || value < 0) {
+      throw new Error(`GitHub did not return a valid count for ${label}.`);
+    }
+  }
   const columns = mobile ? 2 : 3;
   const { w, pad } = size;
   const h = mobile ? 290 : 225;
@@ -126,10 +134,7 @@ function statsCard(activity, repos, size, mobile) {
       text(x, y + 23, label, { size: 16, fill: muted }),
     ];
   });
-  const note = metrics.some(([, value]) => value == null)
-    ? 'Missing counts appear after the first refresh.'
-    : 'Repository and star counts are current totals.';
-  body.push(text(pad, h - 17, note, { size: 14, fill: muted }));
+  body.push(text(pad, h - 17, 'Repository and star counts are current totals.', { size: 14, fill: muted }));
   return card({ ...size, h }, 'GitHub Stats', 'Past year', metrics.map(([label, value]) => `${label} ${number(value)}`).join(', '), body);
 }
 
@@ -257,5 +262,9 @@ export function writeCards(activity, repos, out = new URL('../../assets/activity
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (!process.env.GH_TOKEN) throw new Error('GH_TOKEN is required to refresh the activity cards.');
   const [user, repos] = await Promise.all([github(activityQuery), publicRepositories()]);
-  writeCards(user.contributionsCollection, repos);
+  const activity = user.contributionsCollection;
+  writeCards(activity, repos);
+  // The calendar total already includes any anonymized contributions visible to the token.
+  console.log(`GitHub contribution period ${activity.startedAt} to ${activity.endedAt}. `
+    + `${activity.contributionCalendar.totalContributions} contributions, including ${activity.restrictedContributionsCount} anonymized.`);
 }

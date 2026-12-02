@@ -81,17 +81,6 @@ I’m **Cerisier**. I build native Windows tools, Discord bots, and game automat
   </a>
 </p>
 
-<details>
-  <summary>Activity card updates</summary>
-
-The **Refresh profile activity** workflow queries the GitHub GraphQL API for Cerisierr every six hours at 00:17, 06:17, 12:17, and 18:17 UTC. It updates the six desktop and mobile SVGs and commits them only when their contents change. When more than two languages are present, the cards group the remaining languages under “Other” to keep the original dimensions.
-
-Enable GitHub Actions for this repository. Once the workflow is on the default branch, open **Actions → Refresh profile activity → Run workflow** to refresh the cards manually. GitHub may pause scheduled runs after 60 days of repository inactivity. Use **Enable workflow** in Actions to resume the schedule.
-
-GitHub provides `GITHUB_TOKEN` automatically for public data and for publishing the SVG updates. The workflow requests `contents: write` for the publish step. If GraphQL reports insufficient access, add a read-only fine-grained personal access token as `PROFILE_ACTIVITY_TOKEN` under **Settings → Secrets and variables → Actions**. Select Cerisierr as the resource owner and grant read access only to the public profile repository. The optional token is used for API queries. Card data reflects what GitHub makes visible to that token.
-
-</details>
-
 <img src="./assets/divider.svg" width="100%" alt="">
 
 ## Toolbox
