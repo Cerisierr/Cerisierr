@@ -46,11 +46,14 @@ async function github(query, variables = {}) {
     body: JSON.stringify({ query, variables: { login, ...variables } }),
     signal: AbortSignal.timeout(30_000),
   });
-  if (!response.ok) throw new Error('GitHub API returned HTTP ' + response.status);
-  const result = await response.json();
-  if (result.errors?.length || !result.data?.user) {
-    throw new Error('GitHub did not return complete profile data.');
+  if (!response.ok) {
+    throw new Error(`GitHub GraphQL returned HTTP ${response.status}. Check the workflow's API token and rate limits.`);
   }
+  const result = await response.json();
+  if (result.errors?.length) {
+    throw new Error('GitHub GraphQL: ' + result.errors.map(error => error.message).join('; '));
+  }
+  if (!result.data?.user) throw new Error(`GitHub GraphQL did not return the profile for ${login}.`);
   return result.data.user;
 }
 
@@ -75,7 +78,7 @@ const heatColors = {
   THIRD_QUARTILE: '#8870cf',
   FOURTH_QUARTILE: '#bba8ff',
 };
-const languageColors = [accent, '#7fa5d6', '#c69adc', '#9194c8', '#d5b9f7', '#6d6d82'];
+const languageColors = [accent, '#7fa5d6'];
 const sans = 'Geist,Segoe UI,system-ui,sans-serif';
 const mono = 'Geist Mono,Consolas,monospace';
 const format = new Intl.NumberFormat('en-US');
@@ -197,7 +200,11 @@ function languagesCard(repos, size, mobile) {
       bytes.set(node.name, (bytes.get(node.name) ?? 0) + size);
     }
   }
-  const entries = [...bytes].sort(([nameA, sizeA], [nameB, sizeB]) => sizeB - sizeA || nameA.localeCompare(nameB)).slice(0, 5);
+  // Both existing layouts have two legend slots. Group overflow in the second.
+  const entries = [...bytes].sort(([nameA, sizeA], [nameB, sizeB]) => sizeB - sizeA || nameA.localeCompare(nameB));
+  if (entries.length > 2 || (entries.length === 2 && entries[0][1] + entries[1][1] < total)) {
+    entries.length = 1;
+  }
   const remaining = total - entries.reduce((sum, [, count]) => sum + count, 0);
   if (remaining > 0) entries.push(['Other', remaining]);
 
@@ -205,8 +212,7 @@ function languagesCard(repos, size, mobile) {
   const cols = mobile ? 1 : 2;
   const barY = mobile ? 86 : 62;
   const barW = w - 2 * pad;
-  const rows = Math.max(1, Math.ceil(entries.length / cols));
-  const h = barY + 85 + rows * 30;
+  const h = mobile ? 231 : 177;
   const body = [
     `<clipPath id="bar"><rect x="${pad}" y="${barY}" width="${barW}" height="12" rx="6"/></clipPath>`,
     `<rect x="${pad}" y="${barY}" width="${barW}" height="12" rx="6" fill="#222227"/>`,
