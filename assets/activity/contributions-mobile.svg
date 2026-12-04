@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="398" viewBox="0 0 420 398" role="img" aria-labelledby="title description">
   <title id="title">Contributions</title>
-  <desc id="description">352 contributions. 52 active days · Longest streak: 8 days.</desc>
+  <desc id="description">355 contributions. 52 active days · Longest streak: 8 days.</desc>
   <rect x="0.5" y="0.5" width="419" height="397" rx="13" fill="#141416" stroke="#303037"/>
   <path d="M20 32h12" stroke="#9b87f5" stroke-width="2" stroke-linecap="round"/>
   <text x="43" y="40" font-family="Geist,Segoe UI,system-ui,sans-serif" font-size="25" font-weight="600" fill="#ededed" text-anchor="start">Contributions</text>
@@ -391,7 +391,7 @@
   <rect x="374" y="260" width="11" height="11" rx="2" fill="#bba8ff"><title>2026-12-01 · 17 contributions</title></rect>
   <rect x="374" y="274" width="11" height="11" rx="2" fill="#624b96"><title>2026-12-02 · 7 contributions</title></rect>
   <rect x="374" y="288" width="11" height="11" rx="2" fill="#40345e"><title>2026-12-03 · 3 contributions</title></rect>
-  <rect x="374" y="302" width="11" height="11" rx="2" fill="#40345e"><title>2026-12-04 · 2 contributions</title></rect>
+  <rect x="374" y="302" width="11" height="11" rx="2" fill="#624b96"><title>2026-12-04 · 5 contributions</title></rect>
   <text x="20" y="255" font-family="Geist,Segoe UI,system-ui,sans-serif" font-size="13" font-weight="400" fill="#a1a1a6" text-anchor="start">M</text>
   <text x="20" y="283" font-family="Geist,Segoe UI,system-ui,sans-serif" font-size="13" font-weight="400" fill="#a1a1a6" text-anchor="start">W</text>
   <text x="20" y="311" font-family="Geist,Segoe UI,system-ui,sans-serif" font-size="13" font-weight="400" fill="#a1a1a6" text-anchor="start">F</text>
